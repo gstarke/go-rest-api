@@ -28,7 +28,14 @@ func main() {
 	router.GET("/albums", getAlbums)
 	router.GET("/albums/:id", getAlbumByID)
 	router.POST("/albums", postAlbum)
+	router.GET("/image", getImage)	
 	router.Run("localhost:8080")
+}
+
+// getImage serves a local PNG image file
+func getImage(c *gin.Context) {
+	imagePath := "images/dinner.jpg"
+	c.File(imagePath)
 }
 
 // getAlbums retrieves all albums
